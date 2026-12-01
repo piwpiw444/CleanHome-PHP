@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CleanHome – Layanan Kebersihan Profesional</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="home">
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5" />
+                    <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                    <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                    <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                </svg>
+            </span>
+            <span>Clean<span>Home</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="tentang.html">Tentang Kami</a>
+        </div>
+        <div class="nav-right">
+            <span id="auth-loading" class="muted">Memuat...</span>
+            <div id="auth-guest" class="nav-right hidden">
+                <a href="login.html">Login</a>
+                <a href="register.html" class="btn">Daftar</a>
+            </div>
+            <div id="auth-user" class="nav-right hidden">
+                <span id="hello" class="muted"></span>
+                <a href="dashboard.html" class="btn">Dashboard</a>
+                <button id="logout" class="btn outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">LAYANAN KEBERSIHAN PROFESIONAL</span>
+            <h1>Rumah Bersih,<br>Hidup Lebih <span>Nyaman.</span></h1>
+            <p class="lead">
+                Layanan kebersihan profesional untuk rumah, kos, dan apartemen Anda. Kami hadir untuk menciptakan
+                lingkungan yang bersih dan nyaman.
+            </p>
+            <div class="hero-actions">
+                <a href="booking.html" class="btn">Pesan Sekarang →</a>
+                <a href="#layanan" class="btn outline">Lihat Layanan</a>
+            </div>
+            <div class="stats">
+                <div>
+                    <b>Profesional</b>
+                    <span class="muted">Tenaga terpercaya</span>
+                </div>
+                <div>
+                    <b>Praktis</b>
+                    <span class="muted">Mudah dipesan</span>
+                </div>
+                <div>
+                    <b>Bersih Maksimal</b>
+                    <span class="muted">Hasil memuaskan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <img src="images/petugas-kebersihan.jpg" alt="Petugas kebersihan profesional CleanHome">
+        </div>
+    </section>
+
+    <section id="layanan" class="section white">
+        <p class="eyebrow">Layanan Kami</p>
+        <h2>Solusi Kebersihan untuk Anda</h2>
+        <p class="muted" style="margin-top:16px">Pilih layanan sesuai kebutuhan tempat tinggal Anda.</p>
+        <div class="cards" id="cards">
+            <div class="card">
+                <img src="images/rumah.jpg" alt="Pembersihan Rumah">
+                <div class="body">
+                    <p class="num">01</p>
+                    <h3>Pembersihan Rumah</h3>
+                    <p class="muted">Membersihkan seluruh area rumah agar tetap nyaman dan higienis.</p>
+                    <a class="more" href="booking.html?layanan=Pembersihan%20Rumah">Pesan layanan →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/cleaning.jpg" alt="Pembersihan Kos">
+                <div class="body">
+                    <p class="num">02</p>
+                    <h3>Pembersihan Kos</h3>
+                    <p class="muted">Solusi praktis untuk menjaga kamar kos tetap bersih dan rapi.</p>
+                    <a class="more" href="booking.html?layanan=Pembersihan%20Kos">Pesan layanan →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/apartmen.jpg" alt="Pembersihan Apartemen">
+                <div class="body">
+                    <p class="num">03</p>
+                    <h3>Pembersihan Apartemen</h3>
+                    <p class="muted">Perawatan kebersihan apartemen dengan hasil maksimal.</p>
+                    <a class="more" href="booking.html?layanan=Pembersihan%20Apartemen">Pesan layanan →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/kebersihan.jpg" alt="Kebersihan Sehari-hari">
+                <div class="body">
+                    <p class="num">04</p>
+                    <h3>Kebersihan Sehari-hari</h3>
+                    <p class="muted">
+                        Layanan kebersihan rutin untuk menjaga ruangan tetap bersih, rapi, dan nyaman.
+                    </p>
+                    <a class="more" href="booking.html?layanan=Kebersihan%20Sehari-hari">Pesan layanan →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="section">
+        <p class="eyebrow">Tentang CleanHome</p>
+        <h2 style="max-width:42rem;margin:16px auto 0">
+            Kami percaya tempat yang bersih membuat hidup lebih baik.
+        </h2>
+        <p class="muted" style="max-width:42rem;margin:20px auto 0;line-height:2">
+            CleanHome hadir sebagai solusi layanan kebersihan yang praktis, profesional, dan dapat diandalkan untuk
+            kebutuhan Anda.
+        </p>
+    </section>
+
+    <footer>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                        <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                        <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                    </svg>
+                </span>
+                <span>Clean<span>Home</span></span>
+            </a>
+            <p class="muted" style="margin-top:12px">Rumah bersih, hidup lebih nyaman.</p>
+        </div>
+        <p class="muted">© 2026 CleanHome. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

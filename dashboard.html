@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Admin – CleanHome</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-page="dashboard">
+    <div class="dash-layout">
+        <!-- SIDEBAR ADMIN (BUKA-TUTUP & LOGOUT TERKUNCI DI DALAM) -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand-row">
+                    <a href="index.html" class="logo">
+                        <span class="logo-mark" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10.5L12 3l9 7.5" />
+                                <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                                <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                                <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                            </svg>
+                        </span>
+                        <span class="logo-text">Clean<span>Home</span></span>
+                    </a>
+                    <button type="button" id="sidebar-toggle" class="sidebar-toggle-btn" title="Buka / Tutup Sidebar" aria-label="Buka atau tutup sidebar">☰</button>
+                </div>
+
+                <nav class="sidebar-menu" id="admin-sidebar-menu">
+                    <a href="#ringkasan" data-tab="ringkasan" class="active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        </svg>
+                        <span class="menu-label">Ringkasan Dashboard</span>
+                    </a>
+                    <a href="pesanan.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                            <rect x="9" y="3" width="6" height="4" rx="1" />
+                            <line x1="9" y1="12" x2="15" y2="12" />
+                            <line x1="9" y1="16" x2="15" y2="16" />
+                        </svg>
+                        <span class="menu-label">Daftar Pesanan &amp; Mitra</span>
+                    </a>
+                    <a href="booking.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <line x1="12" y1="8" x2="12" y2="16" />
+                            <line x1="8" y1="12" x2="16" y2="12" />
+                        </svg>
+                        <span class="menu-label">Buat Pesanan Baru</span>
+                    </a>
+                    <a href="#pelanggan" data-tab="pelanggan">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span class="menu-label">Manajemen Pelanggan</span>
+                    </a>
+                    <a href="#mitra" data-tab="mitra">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <polyline points="16 11 18 13 22 9" />
+                        </svg>
+                        <span class="menu-label">Manajemen Mitra</span>
+                    </a>
+                    <a href="#laporan" data-tab="laporan">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                        <span class="menu-label">Laporan &amp; Keuangan</span>
+                    </a>
+                    <a href="#notifikasi" data-tab="notifikasi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span class="menu-label">Notifikasi</span>
+                    </a>
+                    <a href="index.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5L12 3l9 7.5" />
+                            <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                        </svg>
+                        <span class="menu-label">Kembali ke Beranda</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    Login sebagai Admin:
+                    <strong id="username-sub">Admin</strong>
+                </div>
+                <button id="logout" class="btn-logout-side">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span class="logout-text">Keluar / Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="dash-main">
+            <div class="dash-header">
+                <div>
+                    <p class="eyebrow">PANEL ADMIN</p>
+                    <h1 style="margin-top:8px;">Selamat Datang, <span id="nama">...</span></h1>
+                    <p class="muted">Pantau ringkasan statistik, keuangan, dan kelola penugasan mitra pada transaksi layanan.</p>
+                </div>
+
+                <!-- AKSI CEPAT & LONCENG NOTIFIKASI KANAN ATAS -->
+                <div class="topbar-right">
+                    <a href="pesanan.html" class="btn">Kelola Pesanan &amp; Mitra</a>
+                    <button type="button" id="bell-btn" class="notif-bell-btn" title="Notifikasi">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span id="bell-count" class="notif-count-pill hidden">0</span>
+                    </button>
+                    <div id="notif-dropdown" class="notif-dropdown hidden">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <strong>Notifikasi Terbaru</strong>
+                            <button type="button" id="mark-all-read" style="background:none;border:none;color:var(--green);font-weight:700;cursor:pointer;font-size:0.8rem;">Tandai Semua Dibaca</button>
+                        </div>
+                        <div id="notif-dropdown-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 1: RINGKASAN DASHBOARD ================= -->
+            <div id="adm-sec-ringkasan">
+                <!-- FILTER PERIODE -->
+                <div class="card" style="padding: 18px 24px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+                    <div>
+                        <strong>Filter Laporan &amp; Grafik</strong>
+                        <p id="period-label" class="muted" style="font-size: 0.85rem; margin-top: 2px;">Menampilkan rekap bulanan tahun ini</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                        <select id="filter-period" style="min-width: 155px;">
+                            <option value="harian">Per Hari (1 Bulan)</option>
+                            <option value="bulanan" selected>Per Bulan (1 Tahun)</option>
+                            <option value="tahunan">Per Tahun</option>
+                            <option value="semua">Semua Waktu</option>
+                        </select>
+                        <select id="filter-month" style="min-width: 135px; display: none;">
+                            <option value="1">Januari</option>
+                            <option value="2">Februari</option>
+                            <option value="3">Maret</option>
+                            <option value="4">April</option>
+                            <option value="5">Mei</option>
+                            <option value="6">Juni</option>
+                            <option value="7">Juli</option>
+                            <option value="8">Agustus</option>
+                            <option value="9">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+                        <select id="filter-year" style="min-width: 110px;"></select>
+                    </div>
+                </div>
+
+                <!-- KARTU STATISTIK PESANAN -->
+                <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 20px;">
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Total Pesanan</p>
+                        <h2 id="total" style="font-size: 2rem; margin-top: 8px;">0</h2>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Pembayaran Berhasil</p>
+                        <h2 id="berhasil" style="font-size: 2rem; margin-top: 8px; color: #2E7D32;">0</h2>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Menunggu Pembayaran</p>
+                        <h2 id="pending" style="font-size: 2rem; margin-top: 8px; color: #ED6C02;">0</h2>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Gagal / Dibatalkan</p>
+                        <h2 id="gagal" style="font-size: 2rem; margin-top: 8px; color: #D32F2F;">0</h2>
+                    </div>
+                </div>
+
+                <!-- KARTU RINGKASAN PENGHASILAN -->
+                <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px;">
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Penghasilan Kotor (Omzet Lunas)</p>
+                        <h2 id="rev-kotor" style="font-size: 1.65rem; margin-top: 8px;">Rp 0</h2>
+                        <p class="muted" style="font-size: 0.82rem; margin-top: 4px;">Total pembayaran masuk yang sukses</p>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Alokasi Gaji Mitra (80%)</p>
+                        <h2 id="rev-mitra" style="font-size: 1.65rem; margin-top: 8px; color: #b7791f;">Rp 0</h2>
+                        <p class="muted" style="font-size: 0.82rem; margin-top: 4px;">Hak upah untuk tenaga mitra kebersihan</p>
+                    </div>
+                    <div class="card" style="padding: 24px;">
+                        <p class="muted">Penghasilan Bersih (20%)</p>
+                        <h2 id="rev-bersih" style="font-size: 1.65rem; margin-top: 8px; color: var(--green);">Rp 0</h2>
+                        <p class="muted" style="font-size: 0.82rem; margin-top: 4px;">Komisi bersih platform CleanHome</p>
+                    </div>
+                </div>
+
+                <!-- GRAFIK TREN PESANAN & LAYANAN TERLARIS -->
+                <div class="row2" style="margin-top: 24px; align-items: stretch;">
+                    <div class="card" style="padding: 24px;">
+                        <h3 id="chart-orders-title">Grafik Tren Pesanan &amp; Omzet Bulanan</h3>
+                        <p class="muted" style="font-size: 0.9rem; margin-bottom: 16px;">Perbandingan jumlah pesanan dan omzet lunas per periode.</p>
+                        <div style="position: relative; height: 270px;">
+                            <canvas id="chart-orders"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 24px;">
+                        <h3>Layanan Terlaris</h3>
+                        <p class="muted" style="font-size: 0.9rem; margin-bottom: 16px;">Perbandingan popularitas paket layanan kebersihan.</p>
+                        <div style="position: relative; height: 270px;">
+                            <canvas id="chart-top"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAIL PERINGKAT LAYANAN TERLARIS -->
+                <div class="card" style="padding: 24px; margin-top: 24px;">
+                    <h3>Detail Peringkat Layanan Terlaris</h3>
+                    <div id="top-list" class="mt"></div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 2: MANAJEMEN PELANGGAN ================= -->
+            <section id="adm-sec-pelanggan" class="panel-box hidden">
+                <h2>Manajemen Pelanggan</h2>
+                <p class="muted" style="margin-bottom:14px;">Data akun pelanggan terdaftar di tabel <code>profiles</code> beserta ringkasan transaksinya.</p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Pelanggan</th>
+                                <th>Email</th>
+                                <th>No. HP</th>
+                                <th>Jumlah Pesanan</th>
+                                <th>Total Transaksi Lunas</th>
+                                <th>Status Akun</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-pelanggan-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: MANAJEMEN MITRA ================= -->
+            <section id="adm-sec-mitra" class="panel-box hidden">
+                <h2>Manajemen Mitra Kebersihan</h2>
+                <p class="muted" style="margin-bottom:14px;">Kelola status aktif/nonaktif akun mitra kebersihan dan pantau total tugasnya.</p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Mitra</th>
+                                <th>Email</th>
+                                <th>No. HP</th>
+                                <th>Total Tugas</th>
+                                <th>Total Pendapatan (80%)</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-mitra-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: LAPORAN & KEUANGAN LENGKAP ================= -->
+            <section id="adm-sec-laporan" class="panel-box hidden">
+                <h2>Laporan &amp; Keuangan CleanHome</h2>
+                <p class="muted" style="margin-bottom:16px;">Pilih jenis laporan, filter periode/status, lalu ekspor ke PDF, Excel (.xlsx), atau cetak langsung.</p>
+
+                <div class="row2" style="grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom:16px;">
+                    <div class="field">
+                        <label for="adm-rep-type">Jenis Laporan</label>
+                        <select id="adm-rep-type">
+                            <option value="pesanan">Laporan Pesanan</option>
+                            <option value="pembayaran">Laporan Pembayaran</option>
+                            <option value="keuangan">Laporan Keuangan (80% / 20%)</option>
+                            <option value="mitra">Laporan Mitra</option>
+                            <option value="pelanggan">Laporan Pelanggan</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="adm-rep-day">Tanggal</label>
+                        <select id="adm-rep-day"></select>
+                    </div>
+                    <div class="field">
+                        <label for="adm-rep-month">Bulan</label>
+                        <select id="adm-rep-month"></select>
+                    </div>
+                    <div class="field">
+                        <label for="adm-rep-year">Tahun</label>
+                        <select id="adm-rep-year"></select>
+                    </div>
+                    <div class="field">
+                        <label for="adm-rep-status">Status Pembayaran</label>
+                        <select id="adm-rep-status">
+                            <option value="semua">Semua Status</option>
+                            <option value="berhasil">Berhasil / Lunas</option>
+                            <option value="pending">Menunggu</option>
+                            <option value="gagal">Gagal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+                    <button type="button" id="adm-btn-pdf" class="btn">Download PDF</button>
+                    <button type="button" id="adm-btn-xlsx" class="btn outline">Download Excel (.xlsx)</button>
+                    <button type="button" id="adm-btn-print" class="btn outline">Cetak Laporan</button>
+                </div>
+
+                <div id="adm-rep-summary" class="cards" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top:0; margin-bottom:18px;"></div>
+
+                <div class="table-wrap" id="adm-rep-print-area">
+                    <table class="data-table">
+                        <thead id="adm-rep-thead"></thead>
+                        <tbody id="adm-rep-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= TAB 5: NOTIFIKASI ADMIN ================= -->
+            <section id="adm-sec-notifikasi" class="panel-box hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                    <div>
+                        <h2>Notifikasi Sistem</h2>
+                        <p class="muted">Pesanan baru masuk, pembaruan pembayaran Midtrans, dan pengaduan mitra.</p>
+                    </div>
+                    <button type="button" id="adm-read-all" class="btn outline" style="padding:8px 16px;font-size:0.85rem;">Tandai Semua Dibaca</button>
+                </div>
+                <div id="notif-page-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/portal-core.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+
+# Local configuration and secrets
+api/config.php
+.env
+.env.*
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

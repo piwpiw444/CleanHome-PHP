@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pesan Layanan – CleanHome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="booking">
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5" />
+                    <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                    <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                    <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                </svg>
+            </span>
+            <span>Clean<span>Home</span></span>
+        </a>
+        <a href="index.html" class="btn outline">← Kembali ke Beranda</a>
+    </nav>
+
+    <section class="wrap">
+        <div class="center">
+            <p class="eyebrow">Pemesanan Layanan</p>
+            <h1 style="margin-top:14px; font-size:clamp(1.8rem, 3vw, 2.5rem); font-weight:800;">
+                Pesan Layanan Kebersihan
+            </h1>
+            <p class="muted" style="margin-top:10px">
+                Lengkapi informasi berikut untuk melakukan pemesanan layanan kebersihan CleanHome.
+            </p>
+        </div>
+
+        <div class="booking-grid">
+            <form id="form" class="summary-card">
+                <h2 style="margin-bottom:20px; font-size:1.35rem;">Informasi Pemesanan</h2>
+
+                <div class="field">
+                    <label for="name">Nama Lengkap</label>
+                    <input id="name" required placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="field">
+                    <label for="phone">Nomor Telepon</label>
+                    <input
+                        id="phone"
+                        type="tel"
+                        pattern="[0-9]{10,15}"
+                        title="Masukkan nomor telepon 10 sampai 15 digit."
+                        required
+                        placeholder="Contoh: 081234567890"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="service">Layanan yang Dipesan</label>
+                    <select id="service" required></select>
+                    <p id="locked" class="hidden muted" style="color:var(--green); font-weight:600; margin-top:8px">
+                        ✓ Layanan otomatis dipilih dari halaman Beranda.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="address">Alamat Lengkap</label>
+                    <textarea id="address" rows="3" required placeholder="Masukkan alamat lokasi pembersihan"></textarea>
+                </div>
+
+                <div class="row2 field">
+                    <div>
+                        <label for="date">Tanggal</label>
+                        <input id="date" type="date" required>
+                    </div>
+                    <div>
+                        <label for="time">Waktu</label>
+                        <input id="time" type="time" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="notes">Catatan Tambahan</label>
+                    <textarea id="notes" rows="3" placeholder="Tambahkan catatan jika diperlukan"></textarea>
+                </div>
+
+                <p id="msg" class="alert hidden"></p>
+                <button id="submit" type="submit" class="btn block">Bayar Sekarang</button>
+                <p class="center muted" style="margin-top:14px; font-size:.8rem">
+                    Pembayaran diproses secara aman melalui Midtrans.
+                </p>
+            </form>
+
+            <aside class="summary-card">
+                <h2 style="margin-bottom:16px; font-size:1.35rem;">Ringkasan Pesanan</h2>
+                <div class="sum-row">
+                    <span>Layanan</span>
+                    <span id="sum-service">-</span>
+                </div>
+                <div class="sum-row total">
+                    <span>Total</span>
+                    <span id="sum-total">-</span>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

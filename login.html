@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login – CleanHome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="login">
+    <main class="center-page">
+        <div class="box">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                        <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                        <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                    </svg>
+                </span>
+                <span>Clean<span>Home</span></span>
+            </a>
+
+            <div style="margin-top:32px">
+                <p class="eyebrow">Selamat Datang</p>
+                <h1>Masuk ke Akun</h1>
+                <p class="muted">Satu pintu masuk untuk <strong>Pelanggan</strong>, <strong>Mitra Kebersihan</strong>, dan <strong>Admin</strong>.</p>
+            </div>
+
+            <form id="form" class="mt">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required placeholder="Masukkan email Anda">
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="pass-wrap">
+                        <input id="password" type="password" required placeholder="Masukkan password">
+                        <button type="button" class="eye-btn" data-toggle-pass="password" aria-label="Lihat atau sembunyikan sandi"></button>
+                    </div>
+                </div>
+                <div style="text-align:right; margin-top:-8px; margin-bottom:14px;">
+                    <a href="lupa password.html" style="font-size:0.88rem; color:var(--green); font-weight:600;">Lupa password?</a>
+                </div>
+                <p id="msg" class="alert hidden"></p>
+                <button id="submit" type="submit" class="btn block">Masuk</button>
+            </form>
+
+            <p class="center muted mt">
+                Belum punya akun? <a href="register.html" style="color:var(--green);font-weight:600">Daftar sekarang</a>
+            </p>
+            <a href="index.html" class="center muted" style="display:block;margin-top:16px">← Kembali ke Beranda</a>
+        </div>
+    </main>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

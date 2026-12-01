@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar – CleanHome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="register">
+    <main class="center-page">
+        <div class="box">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
+                        <path d="M12 11.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="#FFFFFF" stroke="none" />
+                        <circle cx="17.5" cy="5.5" r="1.1" fill="#C7E0C2" stroke="none" />
+                    </svg>
+                </span>
+                <span>Clean<span>Home</span></span>
+            </a>
+
+            <div style="margin-top:32px">
+                <p class="eyebrow">Bergabung Bersama Kami</p>
+                <h1>Buat Akun Baru</h1>
+                <p class="muted">Daftar sebagai pelanggan atau mitra kebersihan profesional CleanHome.</p>
+            </div>
+
+            <form id="form" class="mt">
+                <div class="field">
+                    <label for="role">Daftar Sebagai</label>
+                    <select id="role" required>
+                        <option value="pelanggan">Pelanggan (Pesan Layanan Kebersihan)</option>
+                        <option value="mitra">Mitra Kebersihan (Tenaga Kerja)</option>
+                    </select>
+                </div>
+
+                <div class="row2 field">
+                    <div>
+                        <label for="first">Nama Depan</label>
+                        <input id="first" required placeholder="Nama depan">
+                    </div>
+                    <div>
+                        <label for="last">Nama Belakang</label>
+                        <input id="last" placeholder="Nama belakang">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required placeholder="nama@email.com">
+                </div>
+                <div class="field">
+                    <label for="phone">Nomor HP</label>
+                    <input id="phone" type="tel" pattern="[0-9]{10,15}" required placeholder="081234567890">
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="pass-wrap">
+                        <input id="password" type="password" minlength="6" required placeholder="Minimal 6 karakter">
+                        <button type="button" class="eye-btn" data-toggle-pass="password" aria-label="Lihat atau sembunyikan sandi"></button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="confirm-password">Ulangi Password</label>
+                    <div class="pass-wrap">
+                        <input id="confirm-password" type="password" minlength="6" required placeholder="Ketik ulang password">
+                        <button type="button" class="eye-btn" data-toggle-pass="confirm-password" aria-label="Lihat atau sembunyikan konfirmasi sandi"></button>
+                    </div>
+                </div>
+                <p id="msg" class="alert hidden"></p>
+                <button id="submit" type="submit" class="btn block">Daftar</button>
+            </form>
+
+            <p class="center muted mt">
+                Sudah punya akun? <a href="login.html" style="color:var(--green);font-weight:600">Masuk</a>
+            </p>
+            <a href="index.html" class="center muted" style="display:block;margin-top:16px">← Kembali ke Beranda</a>
+        </div>
+    </main>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>
